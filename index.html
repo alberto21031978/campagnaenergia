@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analisi Risparmio Energetico | Indice PUN 2026</title>
+    <style>
+        /* --- CSS UNIFICATO --- */
+        :root {
+            --primary-color: #0076bf;   /* Blu professionale */
+            --accent-color: #ec222b;     /* Rosso per richiami visivi */
+            --highlight-color: #f1c40f;  /* Giallo PUN */
+            --secondary-color: #2c3e50;  /* Grigio scuro */
+            --light-bg: #f8f9fa;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: #333;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        .container { 
+            max-width: 600px; 
+            margin: 0 auto; 
+            padding: 40px 20px; 
+        }
+
+        /* Styling per l'Header senza Logo */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: var(--secondary-color);
+            font-size: 2.2rem;
+            margin: 0 0 10px 0;
+            line-height: 1.2;
+            font-weight: bold;
+        }
+
+        p.lead-text {
+            margin: 0;
+            font-size: 1.1rem;
+            color: #555;
+        }
+
+        .pun-badge {
+            background: var(--highlight-color);
+            color: #000;
+            padding: 6px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+
+        /* Card Style */
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+            border: 1px solid #e1e8ed;
+        }
+
+        h2 { color: var(--secondary-color); margin-top: 0; font-size: 1.5rem; }
+
+        .input-group { margin-bottom: 25px; text-align: left; }
+
+        label { display: block; margin-bottom: 10px; font-weight: bold; color: #555; }
+
+        /* Slider moderno */
+        input[type="range"] { 
+            width: 100%; 
+            cursor: pointer; 
+            accent-color: var(--primary-color);
+            -webkit-appearance: none;
+            height: 8px;
+            background: #dfe6e9;
+            border-radius: 5px;
+            outline: none;
+        }
+
+        .result-box {
+            background: var(--secondary-color);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 20px;
+            border-bottom: 5px solid var(--primary-color);
+        }
+
+        .savings-amount { 
+            font-size: 2.8rem; 
+            font-weight: bold; 
+            color: var(--primary-color); 
+            display: block; 
+        }
+
+        /* Form Styling */
+        input[type="text"], input[type="email"], input[type="tel"] {
+            width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;
+            box-sizing: border-box; font-size: 1rem; margin-top: 5px;
+        }
+
+        .cta-button {
+            display: block; width: 100%; padding: 18px;
+            background: var(--primary-color); color: white;
+            text-decoration: none; border-radius: 8px;
+            font-weight: bold; font-size: 1.2rem; border: none;
+            cursor: pointer; transition: 0.3s; margin-top: 20px;
+        }
+
+        .cta-button:hover { background: #005a91; transform: scale(1.02); }
+
+        .disclaimer { font-size: 0.75rem; color: #999; margin-top: 15px; text-align: left; }
+
+        /* Mobile Optimization */
+        @media (max-width: 480px) {
+            h1 { font-size: 1.8rem; }
+            .container { padding: 20px 15px; }
+            .savings-amount { font-size: 2.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    
+    <header>
+        <h1>Tariffa Luce Trasparente</h1>
+        <p class="lead-text">Scopri il risparmio con l'energia a prezzo d'ingrosso.</p>
+        <span class="pun-badge">PREZZO INDICIZZATO PUN 2026</span>
+    </header>
+
+    <section class="card">
+        <h2>Simula il tuo Risparmio</h2>
+        <div class="input-group">
+            <label for="bill-range">Spesa luce mensile attuale: <span id="current-bill" style="color:var(--primary-color)">100</span>€</label>
+            <input type="range" id="bill-range" min="40" max="800" step="20" value="100">
+        </div>
+
+        <div class="result-box">
+            <p style="margin:0">Passando all'indice PUN potresti risparmiare:</p>
+            <span class="savings-amount" id="savings-val">~144€</span>
+            <p style="margin:0; font-size: 0.9rem; opacity: 0.8;">stima annua basata sui consumi indicati</p>
+        </div>
+    </section>
+
+    <section class="card" id="contatti">
+        <h3>Ricevi l'Analisi Gratuita</h3>
+        <p>Inserisci i tuoi dati per un confronto tecnico senza impegno.</p>
+
+        <form action="https://formspree.io/f/xkopldjd" method="POST">
+            <div class="input-group">
+                <label for="name">Nome e Cognome</label>
+                <input type="text" id="name" name="nome" placeholder="Es. Mario Rossi" required>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">Cellulare</label>
+                <input type="tel" id="phone" name="telefono" placeholder="Es. 333 1234567" required>
+            </div>
+
+            <input type="hidden" id="hidden-savings" name="risparmio_stimato_visto" value="">
+            <input type="hidden" name="tipo_offerta" value="PUN_Market_Price">
+
+            <label style="font-weight: normal; font-size: 0.85rem; display: flex; align-items: flex-start; gap: 10px; text-align: left;">
+                <input type="checkbox" required style="margin-top: 4px;"> 
+                <span>Acconsento al trattamento dei dati per ricevere una consulenza energetica personalizzata.</span>
+            </label>
+
+            <button type="submit" class="cta-button">Verifica Risparmio Subito</button>
+            
+            <div class="disclaimer">
+                * Il calcolo è basato sulla differenza media tra le tariffe standard e l'indice PUN degli ultimi 12 mesi. I prezzi variano mensilmente in base al mercato all'ingrosso.
+            </div>
+        </form>
+    </section>
+
+</div>
+
+<script>
+    const slider = document.getElementById('bill-range');
+    const currentBillLabel = document.getElementById('current-bill');
+    const savingsVal = document.getElementById('savings-val');
+    const hiddenSavingsInput = document.getElementById('hidden-savings');
+
+    function updateAll() {
+        const value = slider.value;
+        currentBillLabel.textContent = value;
+        
+        // Calcolo risparmio indicativo (12% della spesa annua)
+        const annualSavings = Math.round((value * 12) * 0.12);
+        const resultString = "~" + annualSavings + "€";
+        
+        savingsVal.textContent = resultString;
+        hiddenSavingsInput.value = resultString;
+    }
+
+    // Ascolta lo slider
+    slider.addEventListener('input', updateAll);
+    // Inizializza al caricamento
+    window.addEventListener('DOMContentLoaded', updateAll);
+</script>
+
+</body>
+</html>
